@@ -3,6 +3,7 @@ import os
 import math
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
+import utils.transport
 W, H = 1376, 768
 
 font_dir = r'C:\Windows\Fonts'
