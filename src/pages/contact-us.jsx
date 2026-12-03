@@ -51,7 +51,9 @@ const tealMarker = new L.DivIcon({
   popupAnchor: [0, -40],
 });
 
-const CONTACT_API_URL = import.meta.env.VITE_CONTACT_API_URL || "/api/contact";
+const CONTACT_API_URL =
+  import.meta.env.VITE_CONTACT_API_URL ||
+  `${import.meta.env.VITE_API_URL || ""}/api/contact`;
 const CARTO_API_KEY = import.meta.env.VITE_CARTO_API_KEY;
 const MAP_TILE_URL = CARTO_API_KEY
   ? `https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key=${CARTO_API_KEY}`
@@ -463,7 +465,12 @@ export default function Contact() {
       });
 
       if (!response.ok) {
-        throw new Error("Failed to send message.");
+        const data = await response.json().catch(() => null);
+        setError(
+          data?.message ||
+            "We could not send your message just now. Please try again in a moment.",
+        );
+        return;
       }
 
       setSubmitted(true);
