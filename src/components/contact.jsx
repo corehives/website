@@ -14,7 +14,9 @@ import CTAButton from "./shared/CTAButton";
 import BGSquare from "../assets/bg-square.webp";
 import BgLeft from "../assets/bg-left-content.webp";
 
-const CONTACT_API_URL = import.meta.env.VITE_CONTACT_API_URL || "/api/contact";
+const CONTACT_API_URL =
+  import.meta.env.VITE_CONTACT_API_URL ||
+  `${import.meta.env.VITE_API_URL || ""}/api/contact`;
 
 function InputField({
   name,
