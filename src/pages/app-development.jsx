@@ -10,10 +10,18 @@ import BenefitsSection from "../components/app-development/BenefitsSection";
 import FaqSection from "../components/app-development/FaqSection";
 import PricingSection from "../components/pricing/PricingSection";
 import appDevelopmentPricingPlans from "../components/pricing/appDevelopmentPricingData.json";
+import usePageMeta from "../hooks/usePageMeta.js";
 
 const Footer = lazy(() => import("../components/layout/footer.jsx"));
 
 export default function AppDevelopment() {
+  usePageMeta({
+    title: "Mobile App Development Company | Hire Mobile App Developers",
+    description:
+      "Looking for a top-rated mobile app development company? Hire expert mobile app developers to build custom, scalable iOS & Android apps. Get a free quote today!",
+    canonical: "https://corehives.com/mobile-app-development",
+  });
+
   return (
     <>
       <BannerSection />

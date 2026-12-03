@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState, useEffect } from "react";
+import { lazy, Suspense, useState } from "react";
 import hero_bg from "../assets/hero-bgs.webp";
 import leftLight from "../assets/left-light.webp";
 import rightLight from "../assets/right-light.webp";
@@ -33,6 +33,7 @@ import {
 import CTAButton from "../components/shared/CTAButton";
 import PricingSection from "../components/pricing/PricingSection.jsx";
 import digitalMarketingPricingPlans from "../components/pricing/aiMarketOptimizationPricingData.json";
+import usePageMeta from "../hooks/usePageMeta.js";
 
 import {
   SiGoogleanalytics,
@@ -530,55 +531,15 @@ const faqs = [
 ];
 
 export default function DigitalMarketing() {
+  usePageMeta({
+    title: "Professional Digital Marketing Services | Core Hives",
+    description:
+      "Grow your business with Core Hives' professional digital marketing services. Data-driven SEO, PPC & social strategies to maximize ROI. Get a free consultation!",
+    canonical: "https://corehives.com/services/digital-marketing",
+  });
+
   const [activeToolTab, setActiveToolTab] = useState("Analytics & Measurement");
   const [openFaqIndex, setOpenFaqIndex] = useState(0);
-
-  // Set page SEO metadata
-  useEffect(() => {
-    document.title =
-      "Digital Marketing Services | SEO, Social Media & Google Ads | CoreHives";
-
-    let metaDesc = document.querySelector('meta[name="description"]');
-    if (!metaDesc) {
-      metaDesc = document.createElement("meta");
-      metaDesc.name = "description";
-      document.head.appendChild(metaDesc);
-    }
-    metaDesc.content =
-      "Explore CoreHives digital marketing services, including social media management, SEO, AI search optimization, Google Ads, local SEO, and content marketing.";
-
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement("link");
-      canonical.rel = "canonical";
-      document.head.appendChild(canonical);
-    }
-    canonical.href = "https://corehives.com/services/digital-marketing";
-
-    const setOgMeta = (property, content) => {
-      let tag = document.querySelector(`meta[property="${property}"]`);
-      if (!tag) {
-        tag = document.createElement("meta");
-        tag.setAttribute("property", property);
-        document.head.appendChild(tag);
-      }
-      tag.content = content;
-    };
-
-    setOgMeta(
-      "og:title",
-      "Digital Marketing Services | SEO, Social Media & Google Ads | CoreHives"
-    );
-    setOgMeta(
-      "og:description",
-      "Explore CoreHives digital marketing services, including social media management, SEO, AI search optimization, Google Ads, local SEO, and content marketing."
-    );
-    setOgMeta(
-      "og:url",
-      "https://corehives.com/services/digital-marketing"
-    );
-    setOgMeta("og:type", "website");
-  }, []);
 
   return (
     <div className="min-h-screen bg-[#000405] text-white">

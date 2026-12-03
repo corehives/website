@@ -36,6 +36,7 @@ import { ArrowRight } from "lucide-react";
 import CTAButton from "../components/shared/CTAButton";
 import PricingSection from "../components/pricing/PricingSection.jsx";
 import websitePricingPlans from "../components/pricing/websitePricingData.json";
+import usePageMeta from "../hooks/usePageMeta.js";
 
 const Footer = lazy(() => import("../components/layout/footer.jsx"));
 
@@ -286,6 +287,13 @@ const webFaqData = [
 ];
 
 export default function WebDevelopment() {
+  usePageMeta({
+    title: "Custom Web Development Services | Core Hives",
+    description:
+      "Partner with Core Hives for custom web development services. Our experts craft secure, fast, and innovative web solutions using the latest tech. Let's build!",
+    canonical: "https://corehives.com/web-development",
+  });
+
   const [expandedIndex, setExpandedIndex] = useState(0);
   const [activeTechTab, setActiveTechTab] = useState("Data Engineering");
   const [openFaqId, setOpenFaqId] = useState("tech-stack");

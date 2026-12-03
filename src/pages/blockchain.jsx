@@ -13,6 +13,7 @@ import { ArrowRight, ChevronDown } from "lucide-react";
 import CTAButton from "../components/shared/CTAButton";
 import PricingSection from "../components/pricing/PricingSection.jsx";
 import blockchainPricingPlans from "../components/pricing/blockchainPricingData.json";
+import usePageMeta from "../hooks/usePageMeta.js";
 import { FaReact } from "react-icons/fa";
 import {
   SiSolidity,
@@ -263,6 +264,13 @@ const techTabData = {
 };
 
 export default function Blockchain() {
+  usePageMeta({
+    title: "Blockchain Development Services | Core Hives",
+    description:
+      "Need top-tier blockchain development services? Core Hives delivers custom smart contracts, dApps, and enterprise Web3 solutions. Get a free consultation!",
+    canonical: "https://corehives.com/services/blockchain",
+  });
+
   const [expandedIndex, setExpandedIndex] = useState(0);
   const [openId, setOpenId] = useState("security");
   const [activeTechTab, setActiveTechTab] = useState("Smart Contracts");

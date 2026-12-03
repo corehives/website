@@ -14,6 +14,7 @@ import CTAButton from "../components/shared/CTAButton";
 import PricingSection from "../components/pricing/PricingSection.jsx";
 import illustrationAnimationPricingPlans from "../components/pricing/illustrationAnimationPricingData.json";
 import { ErrorBoundary } from "../components/shared/ErrorBoundary.jsx";
+import usePageMeta from "../hooks/usePageMeta.js";
 import {
   SiFigma,
   SiBlender,
@@ -267,6 +268,13 @@ const techTabData = {
 };
 
 export default function IllustrationAnimation() {
+  usePageMeta({
+    title: "Creative Animation and Illustration Services | Core Hives",
+    description:
+      "Need engaging visuals that convert? Core Hives offers world-class creative animation and illustration services to make your brand unforgettable. Get started!",
+    canonical: "https://corehives.com/services/illustration-animation",
+  });
+
   const [expandedIndex, setExpandedIndex] = useState(0);
   const [openId, setOpenId] = useState("craft");
   const [activeTechTab, setActiveTechTab] = useState("Motion Tools");

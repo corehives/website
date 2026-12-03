@@ -16,6 +16,7 @@ import CTAButton from "../components/shared/CTAButton";
 import PricingSection from "../components/pricing/PricingSection.jsx";
 import brandingPricingPlans from "../components/pricing/brandingPricingData.json";
 import useScrollReveal from "../hooks/useScrollReveal.js";
+import usePageMeta from "../hooks/usePageMeta.js";
 import {
   SiFigma, SiSketch, SiFramer, SiMiro,
   SiBlender, SiNotion, SiAirtable, SiLinear, SiWebflow,
@@ -141,6 +142,13 @@ const PALETTE_DOTS = ["#07BEB8", "#FF6B6B", "#FFE66D", "#C9B1FF", "#A8E6CF", "#F
 /* ─── component ─────────────────────────────────────────────────────────────── */
 
 export default function Branding() {
+  usePageMeta({
+    title: "Branding and Design Agency | Core Hives",
+    description:
+      "Looking for a top branding and design agency? Core Hives delivers innovative brand strategy, logo design, and creative solutions to make your business stand out.",
+    canonical: "https://corehives.com/services/branding",
+  });
+
   const [openId,        setOpenId]        = useState("research");
   const [activeTechTab, setActiveTechTab] = useState("Design Tools");
   const [toolFade,      setToolFade]      = useState(true);
