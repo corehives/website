@@ -13,6 +13,7 @@ import { FaWhatsapp } from "react-icons/fa";
 import CTAButton from "./shared/CTAButton";
 import BGSquare from "../assets/bg-square.webp";
 import BgLeft from "../assets/bg-left-content.webp";
+import SmsConsentCheckbox from "./shared/SmsConsentCheckbox";
 
 const CONTACT_API_URL =
   import.meta.env.VITE_CONTACT_API_URL ||
@@ -170,6 +171,7 @@ export default function ContactSection() {
     phone: "",
     subject: "",
     message: "",
+    smsConsent: false,
   });
   const [loading, setLoading] = useState(false);
   const [validation, setValidation] = useState({});
@@ -184,12 +186,19 @@ export default function ContactSection() {
       errors.email = "Invalid email address.";
     }
     if (!form.message.trim()) errors.message = "Message is required.";
+    if (form.smsConsent && !form.phone.trim())
+      errors.phone = "Phone number is required to receive text messages.";
     return errors;
   };
 
   const handleChange = (e) => {
-    setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
-    setValidation((v) => ({ ...v, [e.target.name]: undefined }));
+    const { name, type, checked, value } = e.target;
+    setForm((f) => ({ ...f, [name]: type === "checkbox" ? checked : value }));
+    setValidation((v) => ({
+      ...v,
+      [name]: undefined,
+      ...(name === "smsConsent" ? { phone: undefined } : {}),
+    }));
     if (status?.type !== "loading") setStatus(null);
   };
 
@@ -238,6 +247,7 @@ export default function ContactSection() {
           phone: "",
           subject: "",
           message: "",
+          smsConsent: false,
         });
         setValidation({});
       } else {
@@ -365,13 +375,22 @@ export default function ContactSection() {
 
             {/* Row 2 */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <InputField
-                name="phone"
-                placeholder="Phone No"
-                value={form.phone}
-                onChange={handleChange}
-                disabled={loading}
-              />
+              <div>
+                <InputField
+                  name="phone"
+                  type="tel"
+                  placeholder="Phone No"
+                  value={form.phone}
+                  onChange={handleChange}
+                  error={validation.phone}
+                  disabled={loading}
+                />
+                {validation.phone && (
+                  <div className="text-red-400 text-xs mt-1">
+                    {validation.phone}
+                  </div>
+                )}
+              </div>
               <InputField
                 name="subject"
                 placeholder="Subject"
@@ -397,6 +416,14 @@ export default function ContactSection() {
                 </div>
               )}
             </div>
+
+            {/* SMS consent (optional, unchecked by default) */}
+            <SmsConsentCheckbox
+              id="home-sms-consent"
+              checked={form.smsConsent}
+              onChange={handleChange}
+              disabled={loading}
+            />
 
             {/* Bottom actions */}
             <div className="flex items-center gap-5 flex-wrap mt-2">

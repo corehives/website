@@ -6,6 +6,7 @@ const create = Joi.object({
   phone: Joi.string().trim().allow("", null),
   subject: Joi.string().trim().allow("", null),
   message: Joi.string().trim().min(1).required(),
+  smsConsent: Joi.boolean().default(false),
 });
 
 module.exports = { create };

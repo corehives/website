@@ -35,6 +35,7 @@ const routeMap = {
   Partnerships: "/about",
   Privacy: "/privacy",
   "Cookie Policy": "/cookie-policy",
+  "Terms of Service": "/terms",
 };
 
 const navLinks = {
@@ -50,7 +51,7 @@ const navLinks = {
     "Digital Marketing",
     "Blockchain",
   ],
-  COMPANY: ["Why CoreHives", "Privacy", "Cookie Policy"],
+  COMPANY: ["Why CoreHives", "Privacy", "Cookie Policy", "Terms of Service"],
 };
 
 const socialLinks = [

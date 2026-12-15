@@ -80,6 +80,7 @@ const Blogs      = lazy(() => import("./pages/blogs.jsx"));
 const BlogDetail = lazy(() => import("./pages/blog-detail.jsx"));
 const PrivacyPolicy = lazy(() => import("./pages/privacy.jsx"));
 const CookiePolicy = lazy(() => import("./pages/cookie-policy.jsx"));
+const TermsOfService = lazy(() => import("./pages/terms.jsx"));
 
 // Eagerly download every route chunk as soon as this module is evaluated.
 // import() is deduplicated by Vite/the module registry — these reuse the
@@ -117,6 +118,7 @@ import("./pages/blogs.jsx");
 import("./pages/blog-detail.jsx");
 import("./pages/privacy.jsx");
 import("./pages/cookie-policy.jsx");
+import("./pages/terms.jsx");
 
 function HomePage() {
   return (
@@ -308,6 +310,11 @@ function AppRoutes() {
         {/* Cookie Policy */}
         <Route path="/cookie-policy" element={
           <Suspense fallback={<LoadingScreen />}><CookiePolicy /></Suspense>
+        } />
+
+        {/* Terms of Service */}
+        <Route path="/terms" element={
+          <Suspense fallback={<LoadingScreen />}><TermsOfService /></Suspense>
         } />
 
         {/* Blog */}

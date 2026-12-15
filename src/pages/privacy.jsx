@@ -169,6 +169,9 @@ export default function PrivacyPolicy() {
                 CoreHives does not sell, rent, or trade personal information to third parties.
               </p>
               <p className="text-sm sm:text-base text-gray-300 leading-relaxed">
+                SMS opt-in data and consent will not be shared with third parties or affiliates for marketing purposes.
+              </p>
+              <p className="text-sm sm:text-base text-gray-300 leading-relaxed">
                 Information may be shared only when necessary to deliver requested services, process payments, work with trusted service providers, meet legal or regulatory requirements, or protect the rights, property, or safety of CoreHives, our clients, or others.
               </p>
               <p className="text-sm sm:text-base text-gray-300 leading-relaxed">

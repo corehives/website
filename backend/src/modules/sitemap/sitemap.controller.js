@@ -45,6 +45,7 @@ async function generateAndSaveSitemap() {
       "/careers",
       "/privacy",
       "/cookie-policy",
+      "/terms",
       "/blogs"
     ];
 

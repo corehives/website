@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { MapPin, Mail, Phone } from "lucide-react";
 import CTAButton from "../components/shared/CTAButton";
+import SmsConsentCheckbox from "../components/shared/SmsConsentCheckbox";
 import { FaWhatsapp } from "react-icons/fa";
 import {
   MapContainer,
@@ -367,8 +368,10 @@ export default function Contact() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
+    phone: "",
     subject: "",
     message: "",
+    smsConsent: false,
   });
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -424,15 +427,24 @@ export default function Contact() {
 
     if (!formData.subject.trim()) errors.subject = "Subject is required.";
     if (!formData.message.trim()) errors.message = "Message is required.";
+    if (formData.smsConsent && !formData.phone.trim())
+      errors.phone = "Phone number is required to receive text messages.";
 
     return errors;
   };
 
   const handleChange = (e) => {
-    const { name, value } = e.target;
+    const { name, type, checked, value } = e.target;
 
-    setFormData((prev) => ({ ...prev, [name]: value }));
-    setValidation((prev) => ({ ...prev, [name]: undefined }));
+    setFormData((prev) => ({
+      ...prev,
+      [name]: type === "checkbox" ? checked : value,
+    }));
+    setValidation((prev) => ({
+      ...prev,
+      [name]: undefined,
+      ...(name === "smsConsent" ? { phone: undefined } : {}),
+    }));
 
     if (error) setError("");
   };
@@ -458,9 +470,10 @@ export default function Contact() {
         body: JSON.stringify({
           firstName: formData.name.trim(),
           email: formData.email.trim(),
-          phone: "",
+          phone: formData.phone.trim(),
           subject: formData.subject.trim(),
           message: formData.message.trim(),
+          smsConsent: formData.smsConsent,
         }),
       });
 
@@ -474,7 +487,14 @@ export default function Contact() {
       }
 
       setSubmitted(true);
-      setFormData({ name: "", email: "", subject: "", message: "" });
+      setFormData({
+        name: "",
+        email: "",
+        phone: "",
+        subject: "",
+        message: "",
+        smsConsent: false,
+      });
       setValidation({});
       setTimeout(() => setSubmitted(false), 4000);
     } catch {
@@ -701,6 +721,34 @@ export default function Contact() {
 
                   <div className="flex flex-col gap-2">
                     <label className="text-white/40 text-[0.65rem] font-semibold tracking-widest uppercase">
+                      Phone Number (Optional)
+                    </label>
+                    <div>
+                      <input
+                        type="tel"
+                        name="phone"
+                        value={formData.phone}
+                        onChange={handleChange}
+                        placeholder="+1 555 123 4567"
+                        className={fieldClass}
+                        style={fieldStyle}
+                        onFocus={(e) =>
+                          (e.target.style.borderColor = "rgba(7,190,184,0.5)")
+                        }
+                        onBlur={(e) =>
+                          (e.target.style.borderColor = "rgba(255,255,255,0.1)")
+                        }
+                      />
+                      {validation.phone ? (
+                        <p className="mt-2 text-xs text-red-300">
+                          {validation.phone}
+                        </p>
+                      ) : null}
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col gap-2">
+                    <label className="text-white/40 text-[0.65rem] font-semibold tracking-widest uppercase">
                       Subject
                     </label>
                     <div>
@@ -756,6 +804,13 @@ export default function Contact() {
                       ) : null}
                     </div>
                   </div>
+
+                  <SmsConsentCheckbox
+                    id="contact-sms-consent"
+                    checked={formData.smsConsent}
+                    onChange={handleChange}
+                    disabled={loading}
+                  />
 
                   <CTAButton
                     type="submit"
