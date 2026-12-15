@@ -3,10 +3,10 @@
   "private": true,
   "version": "0.0.0",
   "scripts": {
-    "dev": "node init && concurrently \"npm run backend:dev\" \"vite\"",
+    "dev": "concurrently \"npm run backend:dev\" \"vite\"",
     "backend:dev": "nodemon backend/src/server.js",
     "backend:start": "node backend/src/server.js",
-    "build": "node init && vite build",
+    "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview"
   },
