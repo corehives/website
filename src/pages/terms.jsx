@@ -5,7 +5,7 @@ import rightLight from "../assets/right-light.webp";
 import { FileText } from "lucide-react";
 import Footer from "../components/layout/footer";
 
-const SUPPORT_EMAIL = "contact@corehives.com";
+const SUPPORT_EMAIL = "info@corehives.com";
 const SUPPORT_PHONE_DISPLAY = "+1 3072008084";
 const SUPPORT_PHONE_HREF = "tel:+13072008084";
 
@@ -103,6 +103,9 @@ export default function TermsOfService() {
             </Section>
 
             <Section number="04" title="SMS Text Messaging Terms">
+              <p className={pClass}>
+                You agree to receive information messages (appointment reminders, account notifications, etc.) from CoreHives LLC. Message frequency varies. Message and data rates may apply. For help, reply HELP or email us at info@corehives.com. You can opt out at any time by replying STOP.
+              </p>
               <p className={pClass}>
                 CoreHives offers an SMS text messaging program to people who opt in. By checking the SMS consent box on our contact or quote form and providing your mobile number, you agree to receive text messages from CoreHives at the number you provided.
               </p>

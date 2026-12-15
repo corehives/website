@@ -7,6 +7,10 @@
     # Proxy sitemap.xml requests to backend (Disabled - now served statically)
     # RewriteRule ^sitemap\.xml$ http://localhost:5000/sitemap.xml [P,L]
 
+    # Static, pre-rendered legal pages (readable without JavaScript, for SMS/carrier review)
+    RewriteRule ^terms/?$ terms.html [L]
+    RewriteRule ^privacy/?$ privacy.html [L]
+
     RewriteCond %{REQUEST_FILENAME} -f [OR]
     RewriteCond %{REQUEST_FILENAME} -d
     RewriteRule ^ - [L]
